@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://038dhf5bo2np"]
+
+[ext_resource type="Texture2D" uid="uid://ccle2aapgnvwn" path="res://assets/characters/character3.png" id="1_sspvn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pcwmf"]
+atlas = ExtResource("1_sspvn")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dpyoa"]
+atlas = ExtResource("1_sspvn")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pmd0j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pcwmf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dpyoa")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v4hxy"]
+
+[node name="Npc" type="Area2D" unique_id=1399862166]
+collision_layer = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=574611989]
+position = Vector2(0, -11)
+sprite_frames = SubResource("SpriteFrames_pmd0j")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=591698710]
+position = Vector2(3.8146973e-06, -7.999998)
+scale = Vector2(2.5, 2.5)
+shape = SubResource("CircleShape2D_v4hxy")
+
+[node name="InteractionLabel" type="Label" parent="." unique_id=1617436685]
+visible = false
+offset_right = 40.0
+offset_bottom = 23.0
+text = "[E] Nói chuyện"
